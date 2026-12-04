@@ -1225,7 +1225,7 @@
 
               <p id="lead-error" role="alert" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-4 py-2.5"></p>
 
-              <button type="submit" class="w-full h-13 py-3.5 bg-[#2b3c49] hover:bg-[#1c2832] text-white font-bold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-2">
+              <button id="lead-submit-btn" type="submit" class="w-full h-13 py-3.5 bg-[#2b3c49] hover:bg-[#1c2832] disabled:opacity-60 text-white font-bold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-2">
                 <span>방문예약 및 안내 신청하기</span>
               </button>
 
@@ -1353,6 +1353,9 @@
 
   <!-- ==================== DATA & INTERACTIVITY ==================== -->
   <script>
+    // Google Apps Script 웹 앱 배포 URL (구글 시트 + 텔레그램 알림 연동)
+    const LEAD_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyg4oZ4Cx9i-JmG86Z191Dwu8UFCvuuDryI4pHKwcurbt9ih5GbV5w-QfylWq0Mp6StYQ/exec";
+
     const SUMMARY_SPECS = [
       { label: "사업명", value: "김포양곡 지역주택조합 공동주택 신축사업" },
       { label: "대지위치", value: "경기도 김포시 양촌읍 양곡리 174-2번지 일원" },
@@ -2422,12 +2425,15 @@
       document.getElementById("close-success-modal").addEventListener("click", () => successModal.classList.add("hidden"));
       successModal.addEventListener("click", () => successModal.classList.add("hidden"));
 
-      document.getElementById("lead-form").addEventListener("submit", (e) => {
+      document.getElementById("lead-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("lead-name").value.trim();
-        const phone = document.getElementById("lead-phone").value.replace(/\D/g, "");
+        const phoneInput = document.getElementById("lead-phone").value.trim();
+        const phone = phoneInput.replace(/\D/g, "");
+        const note = document.getElementById("lead-note").value.trim();
         const agreed = document.getElementById("lead-privacy").checked;
         const errEl = document.getElementById("lead-error");
+        const submitBtn = document.getElementById("lead-submit-btn");
 
         errEl.classList.add("hidden");
         if (!name) {
@@ -2448,23 +2454,55 @@
 
         const sizeEl = document.getElementById("lead-size");
         const chosenSize = sizeEl ? sizeEl.value : "";
-        const descEl = document.getElementById("success-desc");
-        descEl.textContent = "";
-        if (chosenSize) {
-          descEl.append("선택하신 ");
-          const span = document.createElement("span");
-          span.className = "text-[#e8c2a6] font-bold";
-          span.textContent = chosenSize;
-          descEl.append(span, " 타입 안내 및 상담을 위해 전담 상담사가 순차적으로 연락드리겠습니다.");
-        } else {
-          descEl.textContent = "사전 방문예약 신청이 정상 접수되었습니다. 상세 안내 및 상담을 위해 전담 상담사가 순차적으로 연락드리겠습니다.";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.querySelector("span").textContent = "접수 중...";
         }
-        successModal.classList.remove("hidden");
-        document.getElementById("lead-name").value = "";
-        document.getElementById("lead-phone").value = "";
-        document.getElementById("lead-note").value = "";
-        selectedFormSize = "";
-        renderSizeOptions();
+
+        try {
+          if (LEAD_SHEET_WEBHOOK_URL) {
+            await fetch(LEAD_SHEET_WEBHOOK_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                name,
+                phone: phoneInput,
+                preferredSize: chosenSize || "선택 안 함",
+                visitNote: note,
+                privacyAgreed: agreed,
+                source: window.location.href,
+              }),
+            });
+          }
+
+          const descEl = document.getElementById("success-desc");
+          descEl.textContent = "";
+          if (chosenSize) {
+            descEl.append("선택하신 ");
+            const span = document.createElement("span");
+            span.className = "text-[#e8c2a6] font-bold";
+            span.textContent = chosenSize;
+            descEl.append(span, " 타입 안내 및 상담을 위해 전담 상담사가 순차적으로 연락드리겠습니다.");
+          } else {
+            descEl.textContent = "사전 방문예약 신청이 정상 접수되었습니다. 상세 안내 및 상담을 위해 전담 상담사가 순차적으로 연락드리겠습니다.";
+          }
+          successModal.classList.remove("hidden");
+          document.getElementById("lead-name").value = "";
+          document.getElementById("lead-phone").value = "";
+          document.getElementById("lead-note").value = "";
+          selectedFormSize = "";
+          renderSizeOptions();
+        } catch (err) {
+          errEl.textContent = "일시적인 전송 오류가 발생했습니다. 잠시 후 다시 시도하거나 대표번호(1855-3554)로 문의해 주세요.";
+          errEl.classList.remove("hidden");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.querySelector("span").textContent = "방문예약 및 안내 신청하기";
+          }
+        }
       });
 
       const observer = new IntersectionObserver((entries) => {
