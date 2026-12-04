@@ -554,21 +554,26 @@
     </button>
   </div>
 
-  <!-- ==================== MOBILE FIXED 52PX SPLIT BOTTOM BAR ==================== -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[52px] grid grid-cols-2 shadow-[0_-6px_24px_rgba(0,0,0,0.18)]">
-    <a href="#register" class="bg-[#e5e8e3] text-[#2d3d47] flex items-center justify-between px-4 border-t border-slate-200 active:brightness-95 transition">
-      <div class="leading-tight">
-        <span class="block text-[9px] tracking-[0.16em] text-slate-500 font-semibold">VIP RESERVATION</span>
-        <span class="block text-[13px] font-extrabold">사전 방문예약</span>
+  <!-- ==================== MOBILE FIXED PROMINENT BOTTOM BAR ==================== -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-12 shadow-[0_-8px_28px_rgba(0,0,0,0.28)] bg-[#2b3c49] pb-[env(safe-area-inset-bottom,0px)]">
+    <a href="#register" class="col-span-8 h-[64px] bg-[#cd7c5d] active:bg-[#b85f3e] text-white flex items-center justify-between px-4 sm:px-5 transition">
+      <div class="flex items-center gap-2.5 leading-tight">
+        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-white"></i>
+        </span>
+        <div>
+          <span class="block text-[10px] text-white/90 font-medium">홍보관 100% 사전예약제</span>
+          <span class="block text-[16px] font-extrabold tracking-tight">사전 방문예약</span>
+        </div>
       </div>
-      <span class="w-6 h-6 rounded-full bg-[#2b3c49] text-white flex items-center justify-center shrink-0">
-        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      <span class="w-7 h-7 rounded-full bg-white text-[#b85f3e] flex items-center justify-center shrink-0 shadow">
+        <i data-lucide="chevron-right" class="w-4 h-4 stroke-[2.5]"></i>
       </span>
     </a>
 
-    <button type="button" onclick="window.openPromoPopup()" class="bg-[#2b3c49] text-white flex items-center justify-between px-4 active:brightness-110 transition">
-      <span class="text-[12px] font-bold tracking-[0.12em]">POPUP OPEN</span>
-      <span class="w-6 h-6 rounded-full bg-[#cd7c5d] text-white flex items-center justify-center shrink-0">
+    <button type="button" onclick="window.openPromoPopup()" class="col-span-4 h-[64px] bg-[#2b3c49] text-white flex items-center justify-center gap-1.5 px-2 active:brightness-110 transition border-l border-white/10">
+      <span class="text-[12px] font-bold tracking-tight">주요안내</span>
+      <span class="w-5 h-5 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
       </span>
     </button>
@@ -617,13 +622,13 @@
         </p>
       </div>
 
-      <div class="relative z-10 max-w-3xl mx-auto px-4 flex flex-col items-center mt-auto pt-36 sm:pt-44">
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="#register" class="inline-flex items-center gap-2 rounded-full bg-[#2b3c49]/95 hover:bg-[#cd7c5d] text-white text-xs sm:text-sm font-bold px-6 py-3 shadow-lg backdrop-blur-sm transition">
+      <div class="relative z-10 w-full max-w-3xl mx-auto px-5 flex flex-col items-center mt-auto pt-32 sm:pt-44">
+        <div class="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#register" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#cd7c5d] hover:bg-[#b85f3e] text-white text-[15px] sm:text-sm font-extrabold px-8 py-4 sm:px-7 sm:py-3.5 shadow-xl transition">
             <span>사전 방문예약 신청</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="#overview" class="inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-[#2d3d47] text-xs sm:text-sm font-bold px-6 py-3 shadow-md backdrop-blur-sm transition">
+          <a href="#overview" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-white text-[#2d3d47] text-sm font-bold px-6 py-3 sm:py-3.5 shadow-md backdrop-blur-sm transition">
             <span>사업개요 보기</span>
           </a>
         </div>
@@ -1124,7 +1129,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 11: OUTRO + ELIGIBILITY + VIP REGISTRATION ==================== -->
+    <!-- ==================== SECTION 11: OUTRO + ELIGIBILITY + PRE-REGISTRATION ==================== -->
     <section id="outro" class="relative bg-[#0c1116] text-white py-20 sm:py-28 overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img src="images/landscape-plan.jpg" alt="" class="w-full h-full object-cover opacity-20" />
