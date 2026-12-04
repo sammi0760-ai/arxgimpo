@@ -210,6 +210,25 @@
     .lead-scroll::-webkit-scrollbar-thumb { background: #4a5b69; border-radius: 3px; }
     .lead-scroll::-webkit-scrollbar-thumb:hover { background: #cd7c5d; }
   </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '549342046467394');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=549342046467394&ev=PageView&noscript=1" alt="" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body class="antialiased selection:bg-[#cd7c5d] selection:text-white">
 
@@ -1719,6 +1738,14 @@
           ※ 본 특화계획 이미지는 소비자의 이해를 돕기 위한 것으로, 실제 설계변경 및 인허가 과정에 따라 다를 수 있습니다.
         </p>
       `;
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -1831,6 +1858,14 @@
           </div>
         </div>
       `;
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -1906,6 +1941,14 @@
 
       document.getElementById("loc-tab-regional").className = `px-3 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition text-center ${locMapTab === "regional" ? "bg-[#2b3c49] text-white" : "text-[#2d3d47] hover:text-[#cd7c5d]"}`;
       document.getElementById("loc-tab-station").className = `px-3 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition text-center ${locMapTab === "station" ? "bg-[#2b3c49] text-white" : "text-[#2d3d47] hover:text-[#cd7c5d]"}`;
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -1951,6 +1994,14 @@
           </div>
         `;
       }).join("");
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -1995,6 +2046,14 @@
           <span>관심고객 등록 폼에 반영하기</span>
         </a>
       `;
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     }
 
@@ -2074,7 +2133,15 @@
         await navigator.clipboard.writeText(text);
         const orig = btn.innerHTML;
         btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i><span>복사 완료</span>`;
-        lucide.createIcons();
+        document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
+      lucide.createIcons();
         setTimeout(() => { btn.innerHTML = orig; lucide.createIcons(); }, 2000);
       } catch {}
     };
@@ -2103,6 +2170,14 @@
       img.alt = altText || "";
       document.getElementById("lightbox-modal").classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
+
       lucide.createIcons();
     };
 
@@ -2477,6 +2552,10 @@
             });
           }
 
+          if (typeof fbq === "function") {
+            fbq("track", "Lead", { content_name: chosenSize || "선택 안 함" });
+          }
+
           const descEl = document.getElementById("success-desc");
           descEl.textContent = "";
           if (chosenSize) {
@@ -2529,6 +2608,14 @@
         }, { threshold: 0.2 });
         pillObserver.observe(registerEl);
       }
+
+      document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
+        telLink.addEventListener("click", () => {
+          if (typeof fbq === "function") {
+            fbq("track", "Contact");
+          }
+        });
+      });
 
       lucide.createIcons();
     });
