@@ -1209,7 +1209,7 @@
                   <label for="lead-phone" class="block text-xs font-bold text-[#2d3d47] mb-1.5">
                     연락처 <span class="text-[#b85f3e]">*</span>
                   </label>
-                  <input id="lead-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000"
+                  <input id="lead-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000"
                     class="w-full h-11 bg-white border border-slate-300 focus:border-[#2b3c49] focus:outline-none px-3.5 text-base sm:text-sm text-[#1e2d3b] placeholder:text-slate-400 transition" />
                 </div>
               </div>
@@ -2133,7 +2133,9 @@
 
     function formatKoreanPhone(raw) {
       let digits = raw.replace(/\D/g, "");
-      if (digits.startsWith("82") && digits.length >= 10) {
+      if (digits.startsWith("820") && digits.length >= 11) {
+        digits = digits.slice(2);
+      } else if (digits.startsWith("82") && digits.length >= 10) {
         digits = "0" + digits.slice(2);
       }
       digits = digits.slice(0, 11);
@@ -2514,14 +2516,15 @@
       });
 
       const phoneInputEl = document.getElementById("lead-phone");
-      const syncPhoneValue = () => {
-        if (!phoneInputEl) return;
+      const syncPhoneValue = (e) => {
+        if (!phoneInputEl || (e && e.isComposing)) return;
         const formatted = formatKoreanPhone(phoneInputEl.value);
         if (phoneInputEl.value !== formatted) {
           phoneInputEl.value = formatted;
         }
       };
       phoneInputEl.addEventListener("input", syncPhoneValue);
+      phoneInputEl.addEventListener("compositionend", syncPhoneValue);
       phoneInputEl.addEventListener("change", syncPhoneValue);
       phoneInputEl.addEventListener("blur", syncPhoneValue);
       document.getElementById("lead-size")?.addEventListener("change", (e) => {
