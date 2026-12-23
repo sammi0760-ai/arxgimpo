@@ -215,6 +215,14 @@
     #promo-popup.hidden,
     [data-promo-trigger].hidden { display: none; }
 
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #1e2d3b;
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
     .lead-scroll::-webkit-scrollbar { width: 6px; }
     .lead-scroll::-webkit-scrollbar-track { background: #141d25; }
     .lead-scroll::-webkit-scrollbar-thumb { background: #4a5b69; border-radius: 3px; }
@@ -1196,7 +1204,7 @@
               </p>
             </div>
 
-            <form id="lead-form" class="space-y-4" novalidate>
+            <form id="lead-form" class="space-y-4" autocomplete="on" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="lead-name" class="block text-xs font-bold text-[#2d3d47] mb-1.5">
@@ -2516,15 +2524,23 @@
       });
 
       const phoneInputEl = document.getElementById("lead-phone");
-      const syncPhoneValue = (e) => {
-        if (!phoneInputEl || (e && e.isComposing)) return;
+      let phoneFormatTimer = null;
+      const syncPhoneValue = () => {
+        if (!phoneInputEl) return;
         const formatted = formatKoreanPhone(phoneInputEl.value);
         if (phoneInputEl.value !== formatted) {
           phoneInputEl.value = formatted;
         }
       };
-      phoneInputEl.addEventListener("input", syncPhoneValue);
-      phoneInputEl.addEventListener("compositionend", syncPhoneValue);
+      phoneInputEl.addEventListener("input", (e) => {
+        if (e && e.isComposing) return;
+        clearTimeout(phoneFormatTimer);
+        phoneFormatTimer = setTimeout(syncPhoneValue, 0);
+      });
+      phoneInputEl.addEventListener("compositionend", () => {
+        clearTimeout(phoneFormatTimer);
+        phoneFormatTimer = setTimeout(syncPhoneValue, 0);
+      });
       phoneInputEl.addEventListener("change", syncPhoneValue);
       phoneInputEl.addEventListener("blur", syncPhoneValue);
       document.getElementById("lead-size")?.addEventListener("change", (e) => {
@@ -2550,6 +2566,7 @@
       document.getElementById("lead-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("lead-name").value.trim();
+        syncPhoneValue();
         const phoneInput = document.getElementById("lead-phone").value.trim();
         const phone = phoneInput.replace(/\D/g, "");
         const note = eligibilityNote;
