@@ -212,6 +212,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    #promo-popup.hidden,
+    [data-promo-trigger].hidden { display: none; }
+
     .lead-scroll::-webkit-scrollbar { width: 6px; }
     .lead-scroll::-webkit-scrollbar-track { background: #141d25; }
     .lead-scroll::-webkit-scrollbar-thumb { background: #4a5b69; border-radius: 3px; }
@@ -332,7 +335,7 @@
           <div class="space-y-2 px-2">
             <a href="#register" class="block hover:text-[#cd7c5d] transition font-semibold text-[#cd7c5d]">관심고객 등록</a>
             <a href="#register" class="block hover:text-[#cd7c5d] transition">사전 방문예약</a>
-            <button type="button" onclick="window.openPromoPopup()" class="block w-full hover:text-[#cd7c5d] transition">안내 팝업 열기</button>
+            <button type="button" data-promo-trigger onclick="window.openPromoPopup()" class="hidden block w-full hover:text-[#cd7c5d] transition">안내 팝업 열기</button>
           </div>
         </div>
       </div>
@@ -430,7 +433,7 @@
   </div>
 
   <!-- ==================== 3-COLUMN LUCIER PROMO POPUP ==================== -->
-  <div id="promo-popup" class="fixed inset-0 z-[110] bg-black/70 backdrop-blur-[2px] flex items-start md:items-center justify-center p-4 py-6 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="아르크스 김포 하늘채 주요 안내">
+  <div id="promo-popup" class="hidden fixed inset-0 z-[110] bg-black/70 backdrop-blur-[2px] flex items-start md:items-center justify-center p-4 py-6 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="아르크스 김포 하늘채 주요 안내">
     <div class="relative w-full max-w-[1040px] my-auto" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between mb-3 text-white">
         <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
@@ -573,7 +576,7 @@
       </span>
     </a>
 
-    <button type="button" onclick="window.openPromoPopup()" class="group flex items-center justify-between gap-3 bg-[#2b3c49] hover:bg-[#1e2c36] text-white rounded-l-full pl-5 pr-3 py-3 shadow-xl transition-all duration-300 hover:pr-4 min-w-[158px]">
+    <button type="button" data-promo-trigger onclick="window.openPromoPopup()" class="hidden group flex items-center justify-between gap-3 bg-[#2b3c49] hover:bg-[#1e2c36] text-white rounded-l-full pl-5 pr-3 py-3 shadow-xl transition-all duration-300 hover:pr-4 min-w-[158px]">
       <span class="text-[11px] font-bold tracking-[0.14em] uppercase">POPUP OPEN</span>
       <span class="w-5 h-5 rounded-full bg-[#cd7c5d] text-white flex items-center justify-center">
         <i data-lucide="chevron-right" class="w-3 h-3"></i>
@@ -583,7 +586,7 @@
 
   <!-- ==================== MOBILE FIXED PROMINENT BOTTOM BAR ==================== -->
   <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-12 shadow-[0_-8px_28px_rgba(0,0,0,0.28)] bg-[#2b3c49] pb-[env(safe-area-inset-bottom,0px)]">
-    <a href="#register" class="col-span-8 h-[64px] bg-[#cd7c5d] active:bg-[#b85f3e] text-white flex items-center justify-between px-4 sm:px-5 transition">
+    <a id="mobile-cta-register" href="#register" class="col-span-12 h-[64px] bg-[#cd7c5d] active:bg-[#b85f3e] text-white flex items-center justify-between px-4 sm:px-5 transition">
       <div class="flex items-center gap-2.5 leading-tight">
         <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
           <i data-lucide="calendar-check" class="w-4 h-4 text-white"></i>
@@ -598,7 +601,7 @@
       </span>
     </a>
 
-    <button type="button" onclick="window.openPromoPopup()" class="col-span-4 h-[64px] bg-[#2b3c49] text-white flex items-center justify-center gap-1.5 px-2 active:brightness-110 transition border-l border-white/10">
+    <button type="button" data-promo-trigger onclick="window.openPromoPopup()" class="hidden col-span-4 h-[64px] bg-[#2b3c49] text-white flex items-center justify-center gap-1.5 px-2 active:brightness-110 transition border-l border-white/10">
       <span class="text-[12px] font-bold tracking-tight">주요안내</span>
       <span class="w-5 h-5 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
@@ -1199,14 +1202,14 @@
                   <label for="lead-name" class="block text-xs font-bold text-[#2d3d47] mb-1.5">
                     성함 <span class="text-[#b85f3e]">*</span>
                   </label>
-                  <input id="lead-name" type="text" required placeholder="성함을 입력해 주세요"
+                  <input id="lead-name" type="text" autocomplete="name" required placeholder="성함을 입력해 주세요"
                     class="w-full h-11 bg-white border border-slate-300 focus:border-[#2b3c49] focus:outline-none px-3.5 text-sm text-[#1e2d3b] placeholder:text-slate-400 transition" />
                 </div>
                 <div>
                   <label for="lead-phone" class="block text-xs font-bold text-[#2d3d47] mb-1.5">
                     연락처 <span class="text-[#b85f3e]">*</span>
                   </label>
-                  <input id="lead-phone" type="tel" inputmode="numeric" required maxlength="13" placeholder="010-0000-0000"
+                  <input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="13" placeholder="010-0000-0000"
                     class="w-full h-11 bg-white border border-slate-300 focus:border-[#2b3c49] focus:outline-none px-3.5 text-sm text-[#1e2d3b] placeholder:text-slate-400 transition" />
                 </div>
               </div>
@@ -1225,27 +1228,38 @@
                   class="hidden lead-scroll absolute left-0 right-0 top-[calc(100%+4px)] z-30 bg-white border border-slate-300 shadow-xl max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
               </div>
 
-              <div class="bg-white border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label class="flex items-start sm:items-center gap-2.5 cursor-pointer select-none">
-                  <input id="lead-privacy" type="checkbox" checked class="mt-0.5 sm:mt-0 w-4 h-4 accent-[#2b3c49] shrink-0" />
-                  <span class="text-[13px] sm:text-xs text-slate-700 leading-snug">[필수] 개인정보 수집 및 이용(상담·방문예약 안내)에 동의합니다.</span>
+              <div class="bg-white border border-slate-200 flex items-stretch justify-between">
+                <label class="flex-1 min-h-[48px] px-3.5 py-2.5 flex items-center gap-3 cursor-pointer select-none">
+                  <input id="lead-privacy" type="checkbox" checked class="w-5 h-5 accent-[#2b3c49] shrink-0 cursor-pointer" />
+                  <span class="text-[13px] sm:text-xs text-slate-700 leading-snug">[필수] 개인정보 수집 및 이용 동의</span>
                 </label>
-                <button type="button" id="open-privacy-modal" class="pl-6 sm:pl-0 self-start sm:self-auto text-xs font-semibold text-[#2b3c49] underline underline-offset-4 hover:text-[#b85f3e] shrink-0">
-                  내용보기
+                <button type="button" id="open-privacy-modal" class="min-h-[48px] px-3.5 flex items-center justify-center border-l border-slate-200 text-xs font-semibold text-[#2b3c49] underline underline-offset-4 hover:text-[#b85f3e] hover:bg-slate-50 transition shrink-0">
+                  상세 보기
                 </button>
               </div>
 
               <p id="lead-error" role="alert" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-4 py-2.5"></p>
 
-              <button id="lead-submit-btn" type="submit" class="w-full h-13 py-3.5 bg-[#2b3c49] hover:bg-[#1c2832] disabled:opacity-60 text-white font-bold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-2">
+              <p class="flex items-start sm:items-center gap-2 text-xs sm:text-[13px] text-slate-600 bg-[#f3efe9] border border-[#e3dcd2] px-3.5 py-2.5 leading-snug">
+                <i data-lucide="shield-check" class="w-4 h-4 text-[#b85f3e] shrink-0 mt-0.5 sm:mt-0"></i>
+                <span>허위·과장 권유 전화 없이 안내 자료 발송 목적으로만 연락드립니다.</span>
+              </p>
+
+              <button id="lead-submit-btn" type="submit" class="w-full min-h-[52px] py-3.5 bg-[#2b3c49] hover:bg-[#1c2832] disabled:opacity-60 text-white font-bold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-2">
                 <span>방문예약 및 안내 신청하기</span>
               </button>
 
-              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                <span>사전예약 고객 순차 안내</span>
-                <a href="tel:1855-3554" class="font-bold text-[#2b3c49] hover:underline">
-                  대표문의 1855-3554
-                </a>
+              <div class="pt-1 space-y-2 text-xs text-slate-600">
+                <p class="flex items-start sm:items-center gap-1.5 leading-snug">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#2b3c49] shrink-0 mt-0.5 sm:mt-0"></i>
+                  <span>접수 즉시 안내 페이지로 전환되며, 담당자 배정 후 순차 안내됩니다.</span>
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80 text-slate-500">
+                  <span>사전예약 고객 순차 안내</span>
+                  <a href="tel:1855-3554" class="font-bold text-[#2b3c49] hover:underline">
+                    대표문의 1855-3554
+                  </a>
+                </div>
               </div>
             </form>
           </div>
@@ -1365,6 +1379,9 @@
 
   <!-- ==================== DATA & INTERACTIVITY ==================== -->
   <script>
+    // 안내 팝업 사용 여부 (true로 변경하면 팝업창과 팝업 열기 버튼이 다시 활성화됩니다)
+    const ENABLE_PROMO_POPUP = false;
+
     // Google Apps Script 웹 앱 배포 URL (구글 시트 + 텔레그램 알림 연동)
     const LEAD_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyg4oZ4Cx9i-JmG86Z191Dwu8UFCvuuDryI4pHKwcurbt9ih5GbV5w-QfylWq0Mp6StYQ/exec";
 
@@ -2182,6 +2199,7 @@
     }
 
     window.openPromoPopup = function() {
+      if (!ENABLE_PROMO_POPUP) return;
       document.getElementById("promo-popup").classList.remove("hidden");
       document.body.style.overflow = "hidden";
     };
@@ -2237,15 +2255,28 @@
       renderEligibility();
       renderSizeOptions();
 
-      try {
-        const hideUntil = Number(localStorage.getItem("arx_hide_popup_until") || 0);
-        if (hideUntil > Date.now()) {
-          document.getElementById("promo-popup").classList.add("hidden");
-        } else {
+      document.querySelectorAll("[data-promo-trigger]").forEach((el) => {
+        el.classList.toggle("hidden", !ENABLE_PROMO_POPUP);
+      });
+      const mobileRegBtn = document.getElementById("mobile-cta-register");
+      if (mobileRegBtn) {
+        mobileRegBtn.classList.toggle("col-span-8", ENABLE_PROMO_POPUP);
+        mobileRegBtn.classList.toggle("col-span-12", !ENABLE_PROMO_POPUP);
+      }
+
+      if (ENABLE_PROMO_POPUP) {
+        try {
+          const hideUntil = Number(localStorage.getItem("arx_hide_popup_until") || 0);
+          if (hideUntil > Date.now()) {
+            document.getElementById("promo-popup").classList.add("hidden");
+          } else {
+            document.getElementById("promo-popup").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+          }
+        } catch {
+          document.getElementById("promo-popup").classList.remove("hidden");
           document.body.style.overflow = "hidden";
         }
-      } catch {
-        document.body.style.overflow = "hidden";
       }
 
       const navi = document.getElementById("site-navi");
